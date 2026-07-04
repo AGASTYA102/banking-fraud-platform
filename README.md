@@ -5,10 +5,10 @@ AetherBank is an enterprise-grade, full-stack digital banking platform featuring
 ---
 
 ## 🚀 Key Architectural highlights
-1. **Asynchronous Event-Driven Fraud Auditing**: Debits are immediately processed as `PENDING` transactions. A decoupled Spring `@EventListener` publishes checking events asynchronously, queries historical account metrics, sends them to the ML prediction microservice, and conditionally transitions the transaction to `SUCCESS` or freezes the account when flagged.
-2. **Correlation-Based PCA Translation**: Bridges the gap between raw web forms (amounts, source balances, velocity statistics) and the trained XGBoost model (which expects Kaggle credit card PCA variables `V1`-`V28`) through an analytical PCA deviation projection mapping.
+1. **Fraud Detection Workflow:** When a transfer is initiated, the backend sends the transaction data to the ML service for fraud analysis. Based on the prediction, the transaction is approved or rejected.
+2. **Feature preprocessing:** Transaction data is converted into the feature format expected by the trained fraud detection model before prediction.
 3. **Advanced Security Controls**: Implements stateless JWT authentication, Refresh Token Rotation (RTR) to prevent replay attacks, and brute-force protection (automatically locking accounts for 15 minutes after 5 failed login attempts).
-4. **Distributed Caching**: Redis integration caches user accounts (TTL: 5m) and aggregate statistics reports (TTL: 15m) to maintain sub-millisecond query performance.
+4. Redis caching is used to reduce repeated database queries for frequently accessed data.
 5. **Modern Glassmorphic UI**: Powered by React, TypeScript, and Material UI v6, delivering responsive data graphs (Recharts), security logs, and custom animation popups indicating verification states.
 
 ---
@@ -41,7 +41,7 @@ graph TD
 
 ### 1. Machine Learning Microservice (`ml-service`)
 *   **Engine**: Python 3.11, FastAPI, Uvicorn, Pandas, NumPy, Scikit-Learn
-*   **Model**: XGBoost Classifier trained on Kaggle Credit Card Fraud dataset (achieving **ROC-AUC: 0.9747**, **F1-Score: 0.8079**)
+*   **Model**: Uses an XGBoost model trained on the Kaggle Credit Card Fraud Detection dataset.
 *   **Registry**: Joblib serialized model, feature scaler, and feature importance configurations
 
 ### 2. Banking Core Backend (`backend`)
