@@ -1,0 +1,26 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# Backend
+backend/target/
+backend/.mvn/
+backend/.idea/
+backend/*.iml
+
+# ML Service
+ml-service/__pycache__/
+ml-service/venv/
+ml-service/.env
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+*.log
+load_test.js
+load_test_debug.js
+load_test_debug2.js
+python-embed/
